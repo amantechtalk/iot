@@ -1,70 +1,225 @@
-# Getting Started with Create React App
+# 🐄 IoT Collar Dashboard - React Application
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A comprehensive real-time monitoring dashboard for IoT cow collar devices, displaying health metrics including heart rate, SpO₂, temperature, and accelerometer data.
 
-## Available Scripts
+## 🚀 Features
 
-In the project directory, you can run:
+- **Real-time Data Visualization**: Live charts showing 100 data points for each metric
+- **Health Monitoring**: Heart rate, blood oxygen (SpO₂), body temperature, and activity tracking
+- **Smart Alerts**: Automatic alerts when metrics go outside normal ranges
+- **Configurable Updates**: Adjustable update intervals (500ms to 5 seconds)
+- **Dark Mode**: Automatic dark mode support based on system preferences
+- **Responsive Design**: Works seamlessly on desktop, tablet, and mobile devices
+- **Toast Notifications**: Real-time alert notifications with react-toastify
 
-### `npm start`
+## 📦 Installation
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+### Prerequisites
+- Node.js (v14 or higher)
+- npm or yarn
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### Setup Steps
 
-### `npm test`
+1. **Create the React app**:
+```bash
+npx create-react-app iot-dashboard
+cd iot-dashboard
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+2. **Install dependencies**:
+```bash
+npm install axios recharts react-toastify dayjs
+```
 
-### `npm run build`
+3. **Copy all the files**:
+Replace/create the following files with the provided code:
+- `package.json`
+- `public/index.html`
+- `src/index.js`
+- `src/index.css`
+- `src/App.js`
+- `src/config.js`
+- `src/services/api.js`
+- `src/services/sse.js`
+- `src/components/MetricCard.js`
+- `src/components/ChartCard.js`
+- `src/components/AccelerometerChart.js`
+- `src/components/AlertList.js`
+- `src/pages/Dashboard.js`
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+**Note**: File names provided use dashes instead of slashes (e.g., `src-index.js` means `src/index.js`)
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+4. **Create folder structure**:
+```bash
+mkdir -p src/components
+mkdir -p src/pages
+mkdir -p src/services
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+5. **Start the development server**:
+```bash
+npm start
+```
 
-### `npm run eject`
+The app will open at `http://localhost:3000`
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## 🔧 Configuration
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### Environment Variables
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+Create a `.env` file in the root directory (optional):
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+```env
+REACT_APP_API_BASE=http://localhost:8000
+REACT_APP_SSE_URL=http://localhost:8000/sse/stream.php
+```
 
-## Learn More
+### Health Thresholds
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+Modify `src/config.js` to adjust health threshold values:
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+```javascript
+export const HEALTH_THRESHOLDS = {
+  heartRate: {
+    normal: { min: 50, max: 80 },  // Normal range
+    warning: { min: 40, max: 100 }, // Warning range
+  },
+  spo2: {
+    normal: { min: 96, max: 100 },
+    warning: { min: 94, max: 96 },
+  },
+  temperature: {
+    normal: { min: 37.5, max: 39.5 },
+    warning: { min: 36.5, max: 40.5 },
+  }
+};
+```
 
-### Code Splitting
+## 📊 Features Breakdown
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+### 1. Real-time Metrics Display
+- **Heart Rate**: Displays BPM with normal (50-80), elevated, or critical status
+- **SpO₂**: Blood oxygen percentage with color-coded status
+- **Temperature**: Body temperature in Celsius with range indicators
+- **Activity**: Accelerometer magnitude showing movement intensity
 
-### Analyzing the Bundle Size
+### 2. Historical Charts
+- **100 Data Points**: Each chart maintains exactly 100 data points
+- **Time-based X-axis**: Shows timestamps for each reading
+- **Auto-scaling**: Charts automatically adjust to data ranges
+- **No Animation**: Optimized for real-time updates (isAnimationActive={false})
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+### 3. Alert System
+- **Automatic Detection**: Triggers alerts when values exceed thresholds
+- **Toast Notifications**: Pop-up notifications for immediate attention
+- **Alert History**: Displays last 10 alerts with timestamps
+- **Color Coding**: Critical (red), Warning (orange), Info (blue)
 
-### Making a Progressive Web App
+### 4. Data Simulation
+Currently uses simulated data. To connect to real backend:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+1. Implement PHP backend with MySQL (structure provided in your original code)
+2. Update `src/services/sse.js` to use real SSE connection
+3. Modify `src/pages/Dashboard.js` to fetch initial data from API
 
-### Advanced Configuration
+## 🎨 Customization
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+### Colors
+All colors use CSS variables defined in `src/index.css`:
+- Light mode: Cream background with teal accents
+- Dark mode: Charcoal background with cyan accents
 
-### Deployment
+### Update Intervals
+Available options in dropdown:
+- 500ms (2 Hz) - Very fast updates
+- 1 second - Default, balanced
+- 2 seconds - Medium speed
+- 5 seconds - Slower, less resource-intensive
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+## 📱 Backend Integration
 
-### `npm run build` fails to minify
+To connect to your PHP backend:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+1. **API Endpoints** (implement these in PHP):
+   - `GET /api/readings.php?deviceId=collar-001&limit=100`
+   - `GET /api/alerts.php?deviceId=collar-001&limit=100`
+   - `GET /sse/stream.php` (Server-Sent Events)
+
+2. **Database Schema**:
+```sql
+CREATE TABLE readings (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  device_id VARCHAR(50),
+  timestamp DATETIME,
+  heart_rate FLOAT,
+  spo2 FLOAT,
+  temperature FLOAT,
+  accel_x FLOAT,
+  accel_y FLOAT,
+  accel_z FLOAT,
+  battery INT
+);
+
+CREATE TABLE alerts (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  device_id VARCHAR(50),
+  timestamp DATETIME,
+  type VARCHAR(50),
+  severity VARCHAR(20),
+  message TEXT
+);
+```
+
+3. **Enable CORS** in your PHP backend:
+```php
+header('Access-Control-Allow-Origin: *');
+header('Access-Control-Allow-Methods: GET, POST, PUT, DELETE');
+header('Access-Control-Allow-Headers: Content-Type');
+```
+
+## 🛠️ Technologies Used
+
+- **React 18.2.0**: UI framework
+- **Recharts 2.6.2**: Chart library for data visualization
+- **Axios 1.4.0**: HTTP client for API calls
+- **React Toastify 9.1.3**: Toast notifications
+- **Day.js 1.11.9**: Date/time formatting
+- **React Scripts 5.0.1**: Build tooling
+
+## 📈 Performance
+
+- Optimized for 100 data points per chart
+- Uses `isAnimationActive={false}` for smooth real-time updates
+- Efficient state management with React hooks
+- Minimal re-renders with proper dependency arrays
+
+## 🐛 Troubleshooting
+
+### Chart not updating
+- Check console for errors
+- Verify update interval is set correctly
+- Ensure data structure matches expected format
+
+### CORS errors
+- Add proper CORS headers to your PHP backend
+- Use proxy in `package.json` for development
+
+### Performance issues
+- Increase update interval (2s or 5s)
+- Reduce data points limit in config
+- Check browser console for memory leaks
+
+## 📄 License
+
+This project is open source and available for educational and commercial use.
+
+## 👨‍💻 Author
+
+Built for IoT cow collar monitoring with ❤️
+
+---
+
+**Need Help?** Check the inline documentation in each component or refer to:
+- [React Documentation](https://react.dev)
+- [Recharts Documentation](https://recharts.org)
+- [React Toastify](https://fkhadra.github.io/react-toastify)
